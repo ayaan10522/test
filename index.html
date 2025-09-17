@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crescent School | Nurturing Hearts, Shaping Futures</title>
+  <meta name="description" content="Crescent School is a premier K-12 institution focused on academic excellence, character, and community. Admissions open." />
+  <link rel="icon" href="assets/logo.jpg" />
+
+  <!-- Color System (from logo): Emerald, Gold, White -->
+  <style>
+    :root{
+      --green-900:#0a5a22;
+      --green-700:#0b7d2b;
+      --green-600:#119c38;
+      --green-100:#eaf6ee;
+      --gold-600:#d4af37;
+      --gold-700:#b9951f;
+      --ink-900:#0f172a;
+      --ink-700:#334155;
+      --ink-500:#64748b;
+      --bg:#ffffff;
+      --muted:#f6f8f7;
+      --success:#16a34a;
+      --danger:#dc2626;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink-900);background:var(--bg);scroll-behavior:smooth}
+    a{color:var(--green-700);text-decoration:none}
+    a:hover{text-decoration:underline}
+    img{max-width:100%;height:auto}
+
+    /* Topbar */
+    .topbar{background:var(--green-900);color:#fff;font-size:.9rem}
+    .topbar .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:.5rem 1rem}
+    .topbar .quick{display:flex;gap:18px;flex-wrap:wrap}
+    .badge{background:var(--gold-600);color:#000;padding:.15rem .5rem;border-radius:999px;font-weight:600}
+
+    /* Header / Nav */
+    header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e5e7eb}
+    .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:44px;height:44px;border-radius:999px;border:2px solid var(--gold-600)}
+    .brand h1{font-size:1.1rem;line-height:1.1;margin:0}
+    .brand small{display:block;color:var(--ink-500);font-weight:500}
+    .menu{display:flex;gap:18px;align-items:center}
+    .menu a{font-weight:600;color:var(--ink-900);padding:.5rem .75rem;border-radius:10px}
+    .menu a:hover{background:var(--muted)}
+    .cta{background:var(--green-700);color:#fff !important;padding:.55rem 1rem;border-radius:12px;box-shadow:var(--shadow)}
+    .cta:hover{background:var(--green-900);text-decoration:none}
+    .hamburger{display:none;border:1px solid #e5e7eb;border-radius:12px;padding:.4rem .6rem;background:#fff}
+    @media (max-width: 980px){
+      .menu{display:none}
+      .hamburger{display:block}
+    }
+
+    /* Mobile drawer */
+    .drawer{display:none;border-top:1px solid #e5e7eb;background:#fff}
+    .drawer a{display:block;padding:12px 16px;border-bottom:1px solid #f1f5f9;color:var(--ink-900);font-weight:600}
+    .drawer a:hover{background:var(--muted)}
+    
+    /* Hero */
+    .hero{background:linear-gradient(115deg, var(--green-900), var(--green-700));color:#fff}
+    .hero .wrap{max-width:1200px;margin:0 auto;padding:64px 16px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+    .hero h2{font-size:2.4rem;margin:.2rem 0}
+    .hero p{font-size:1.1rem;opacity:.95}
+    .hero .actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:.8rem 1.1rem;border-radius:12px;font-weight:700;border:2px solid transparent}
+    .btn.gold{background:var(--gold-600);color:#000}
+    .btn.ghost{border-color:#fff;color:#fff}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .stat{background:rgba(255,255,255,.08);backdrop-filter: blur(4px);border-radius:14px;padding:12px;text-align:center}
+    .stat strong{display:block;font-size:1.6rem}
+    @media (max-width: 900px){ .hero .wrap{grid-template-columns:1fr} }
+
+    /* Notice bar */
+    .notice{background:var(--gold-600);color:#000}
+    .notice .wrap{max-width:1200px;margin:0 auto;padding:.75rem 1rem;display:flex;gap:16px;align-items:center}
+    .notice b{background:#000;color:#fff;border-radius:8px;padding:.2rem .5rem}
+
+    /* Sections */
+    section{padding:56px 16px}
+    .container{max-width:1200px;margin:0 auto}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .section-title h3{margin:0;font-size:1.6rem}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .card h4{margin:.2rem 0 0.5rem 0}
+    .muted{color:var(--ink-500)}
+
+    @media (max-width: 900px){
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+    }
+
+    /* Tabs (Academics) */
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .tab{border:1px solid #e5e7eb;border-radius:999px;padding:.45rem .8rem;background:#fff;font-weight:700}
+    .tab.active{background:var(--green-100);border-color:var(--green-600);color:var(--green-900)}
+
+    /* Accordion (FAQs) */
+    details{border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff}
+    details+details{margin-top:10px}
+    summary{cursor:pointer;font-weight:700}
+
+    /* Table */
+    table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden}
+    th,td{padding:12px;border-bottom:1px solid #f1f5f9;text-align:left}
+    th{background:var(--muted);font-weight:800}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:2px solid #fff;box-shadow:var(--shadow)}
+    @media (max-width: 900px){ .gallery{grid-template-columns:repeat(2,1fr)} }
+
+    /* Footer */
+    footer{background:var(--green-900);color:#e5e7eb}
+    .footer-grid{max-width:1200px;margin:0 auto;padding:36px 16px;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:18px}
+    .footer-grid h5{margin:.2rem 0}
+    .chip{display:inline-block;background:rgba(255,255,255,.1);padding:.3rem .6rem;border-radius:999px;margin:.2rem;font-size:.85rem}
+    .sub{background:#062f14;color:#94a3b8;font-size:.9rem}
+    .credit{padding:10px 16px;text-align:center;color:#94a3b8;border-top:1px solid rgba(255,255,255,.1)}
+  </style>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"School",
+    "name":"Crescent School",
+    "logo":"assets/logo.jpg",
+    "url":"https://www.crescentschool.example",
+    "address":{"@type":"PostalAddress","addressCountry":"IN"},
+    "telephone":"+91-00000-00000",
+    "sameAs":[]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar" aria-label="Top Information Bar">
+    <div class="wrap">
+      <div class="quick">
+        <span class="badge">Admissions Open</span>
+        <span>CBSE | K–12 | Co-educational</span>
+        <span aria-label="contact number">☎ +91-00000-00000</span>
+        <span>✉ info@crescentschool.edu.in</span>
+      </div>
+      <div class="quick">
+        <a class="btn" style="background:#0b7d2b;color:#fff;border-radius:10px;padding:.35rem .6rem" href="#parent-portal">Parent Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <nav class="nav" aria-label="Primary">
+      <div class="brand">
+        <!-- Replace with your logo path -->
+        <img src="assets/logo.jpg" alt="Crescent School Logo" />
+        <div>
+          <h1>Crescent School</h1>
+          <small>Nurturing Hearts, Shaping Futures</small>
+        </div>
+      </div>
+      <div class="menu" role="menubar">
+        <a href="#about" role="menuitem">About</a>
+        <a href="#academics" role="menuitem">Academics</a>
+        <a href="#admissions" role="menuitem">Admissions</a>
+        <a href="#faculty" role="menuitem">Faculty</a>
+        <a href="#life" role="menuitem">Campus Life</a>
+        <a href="#news" role="menuitem">News & Events</a>
+        <a href="#contact" role="menuitem">Contact</a>
+        <a class="cta" href="#apply" role="menuitem">Apply Now</a>
+      </div>
+      <button class="hamburger" aria-expanded="false" aria-controls="mobileNav" id="hamburger">☰</button>
+    </nav>
+    <div class="drawer" id="mobileNav" role="dialog" aria-label="Mobile Navigation">
+      <a href="#about">About</a>
+      <a href="#academics">Academics</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#life">Campus Life</a>
+      <a href="#news">News & Events</a>
+      <a href="#parent-portal">Parent Portal</a>
+      <a class="cta" href="#apply">Apply Now</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home" role="banner">
+    <div class="wrap">
+      <div>
+        <span class="badge" aria-label="ranking highlight">Top Ranked • CBSE</span>
+        <h2>Where Character Meets Excellence</h2>
+        <p>From Montessori to Grade 12, we blend rigorous academics with values-based education, sports, arts, and innovation.</p>
+        <div class="actions">
+          <a class="btn gold" href="#admissions">Start Application</a>
+          <a class="btn ghost" href="#tour">Book a Campus Tour</a>
+        </div>
+        <div class="stats" aria-label="Quick statistics">
+          <div class="stat"><strong>2.1k+</strong>Students</div>
+          <div class="stat"><strong>120+</strong>Teachers</div>
+          <div class="stat"><strong>30+</strong>Clubs & Societies</div>
+        </div>
+      </div>
+      <div class="card" style="background:#fff;color:#000">
+        <h4>Notices</h4>
+        <ul>
+          <li>Half-yearly exams begin 12 Sept.</li>
+          <li>Parent Orientation (Grade 1–3): 5 Sept, 9:00 AM.</li>
+          <li>Football trials (U-15): 21 Sept.</li>
+        </ul>
+        <a href="#news">View all circulars →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scrolling Notice -->
+  <div class="notice" role="region" aria-label="Important announcements">
+    <div class="wrap">
+      <b>Update</b>
+      <marquee behavior="scroll" direction="left" aria-label="marquee announcements">
+        School reopens after mid-term on 30 Sept • Transport routes updated • Scholarship forms due 25 Sept
+      </marquee>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container grid-2">
+      <div class="card">
+        <h3>About Crescent</h3>
+        <p>Crescent School fosters curiosity, discipline, and compassion. Our green-and-gold identity reflects growth and excellence inspired by our emblem.</p>
+        <ul>
+          <li>CBSE curriculum with integrated skill education</li>
+          <li>Smart classrooms, STEM labs, digital library</li>
+          <li>Inclusive culture with strong pastoral care</li>
+        </ul>
+        <a href="#prospectus">Download Prospectus (PDF)</a>
+      </div>
+      <div class="card">
+        <h4>Mission & Values</h4>
+        <p class="muted">Integrity • Service • Excellence • Stewardship</p>
+        <p>We aim to develop learned, ethical, and confident graduates ready for global opportunities and community service.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academics -->
+  <section id="academics" aria-labelledby="academics-title">
+    <div class="container">
+      <div class="section-title">
+        <h3 id="academics-title">Academics</h3>
+        <a href="#curriculum">Curriculum Overview →</a>
+      </div>
+
+      <div class="tabs" id="academicTabs" role="tablist" aria-label="Academic sections">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="pre">Pre-Primary</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="primary">Primary</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="secondary">Secondary</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="senior">Senior Secondary</button>
+      </div>
+
+      <div class="card" id="tab-pre" role="tabpanel">
+        <h4>Pre-Primary (Montessori & KG)</h4>
+        <p>Play-based learning, phonics, numeracy, creative arts, and foundational values in a warm environment.</p>
+      </div>
+      <div class="card" id="tab-primary" role="tabpanel" hidden>
+        <h4>Primary (Grades 1–5)</h4>
+        <p>Concept-based learning with experiential projects, languages, math mastery, art, music, and PE.</p>
+      </div>
+      <div class="card" id="tab-secondary" role="tabpanel" hidden>
+        <h4>Secondary (Grades 6–10)</h4>
+        <p>Strong CBSE alignment, labs, Olympiad prep, coding, design thinking, and comprehensive assessments.</p>
+      </div>
+      <div class="card" id="tab-senior" role="tabpanel" hidden>
+        <h4>Senior Secondary (Grades 11–12)</h4>
+        <p>Science, Commerce & Humanities streams, career guidance, competitive exam support (JEE/NEET/CA/CLAT).</p>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card">
+          <h4>Departments</h4>
+          <ul>
+            <li>English & Languages</li>
+            <li>Mathematics</li>
+            <li>Science (Phy/Chem/Bio)</li>
+            <li>Social Sciences</li>
+            <li>ICT & Coding</li>
+            <li>Commerce & Economics</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Labs & Library</h4>
+          <p>Modern Physics, Chemistry, Biology labs; Robotics & Maker Lab; 12k+ e-books and journals.</p>
+        </div>
+        <div class="card">
+          <h4>Assessment</h4>
+          <p>Formative & summative assessments aligned to CBSE standards, with transparent feedback.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admissions -->
+  <section id="admissions" aria-labelledby="admissions-title" style="background:var(--muted)">
+    <div class="container">
+      <div class="section-title">
+        <h3 id="admissions-title">Admissions</h3>
+        <a href="#apply" class="cta">Apply Now</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h4>Eligibility</h4>
+          <p>Admissions open for Montessori to Grade 11. Age and prerequisites as per CBSE norms.</p>
+        </div>
+        <div class="card">
+          <h4>Process</h4>
+          <ol>
+            <li>Submit online application</li>
+            <li>School tour & interaction</li>
+            <li>Assessment (grade-appropriate)</li>
+            <li>Offer & fee payment</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h4>Key Dates</h4>
+          <table aria-label="admission dates">
+            <tr><th>Milestone</th><th>Date</th></tr>
+            <tr><td>Forms Open</td><td>1 Sept</td></tr>
+            <tr><td>First List</td><td>20 Sept</td></tr>
+            <tr><td>Orientation</td><td>5 Oct</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="apply" style="margin-top:16px">
+        <h4>Quick Apply</h4>
+        <form onsubmit="event.preventDefault();alert('Thanks! We will contact you shortly.')" aria-label="application form">
+          <div class="grid-3">
+            <label>Student Name<br><input required type="text" name="name" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"></label>
+            <label>Grade Applying For<br><select required name="grade" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"><option>Montessori</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+            <label>Parent Phone<br><input required type="tel" name="phone" pattern="[0-9\-+\s]{8,}" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"></label>
+          </div>
+          <label style="display:block;margin-top:10px">Email<br><input type="email" name="email" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"></label>
+          <button class="cta" type="submit" style="margin-top:12px">Submit Application</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculty -->
+  <section id="faculty">
+    <div class="container">
+      <div class="section-title">
+        <h3>Leadership & Faculty</h3>
+        <a href="#careers">Join Our Team →</a>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h4>Principal’s Message</h4>
+          <p>We believe education is the harmonious blend of knowledge, skill, and values. Welcome to a community that cares.</p>
+        </div>
+        <div class="card">
+          <h4>Faculty Directory</h4>
+          <ul>
+            <li>Dr. Sana Khan – Principal</li>
+            <li>Mr. Arvind Mehta – VP (Academics)</li>
+            <li>Ms. R. Iqbal – HOD, Science</li>
+            <li>Mr. J. Shah – HOD, Mathematics</li>
+            <li>Ms. P. Menon – HOD, English</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Careers</h4>
+          <p>We hire passionate educators. Mail your CV to <a href="mailto:careers@crescentschool.edu.in">careers@crescentschool.edu.in</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campus Life -->
+  <section id="life" style="background:var(--muted)">
+    <div class="container">
+      <div class="section-title">
+        <h3>Campus Life</h3>
+        <a href="#tour">Plan a Visit →</a>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h4>Sports</h4><p>Football, cricket, basketball, athletics, and more with licensed coaches.</p></div>
+        <div class="card"><h4>Arts & Culture</h4><p>Music, visual arts, theatre, debating, MUN, and community outreach.</p></div>
+        <div class="card"><h4>Clubs & Societies</h4><p>STEM Club, Eco Club, Entrepreneurship Cell, Literary Circle, Coding.</p></div>
+      </div>
+      <div class="gallery" style="margin-top:16px">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=800" alt="School courtyard">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800" alt="Science lab">
+        <img src="https://images.unsplash.com/photo-1510936111840-65e151ad71bb?q=80&w=800" alt="Library">
+        <img src="https://images.unsplash.com/photo-1517486808910-0f42f7b679bf?q=80&w=800" alt="Football field">
+      </div>
+    </div>
+  </section>
+
+  <!-- News & Events -->
+  <section id="news">
+    <div class="container">
+      <div class="section-title">
+        <h3>News & Events</h3>
+        <a href="#calendar">Academic Calendar →</a>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h4>Grade 10 Results 2025</h4>
+          <p class="muted">98% students pass with distinction.</p>
+          <a href="#">Read more</a>
+        </article>
+        <article class="card">
+          <h4>Inter-School Football Champions</h4>
+          <p class="muted">U-15 team lifts the district cup.</p>
+          <a href="#">Match report</a>
+        </article>
+        <article class="card">
+          <h4>Annual Day: “Lights of Learning”</h4>
+          <p class="muted">A celebration of art, music, and community.</p>
+          <a href="#">Photo gallery</a>
+        </article>
+      </div>
+
+      <div class="card" id="calendar" style="margin-top:16px">
+        <h4>Upcoming Events</h4>
+        <table>
+          <tr><th>Date</th><th>Event</th><th>Venue</th></tr>
+          <tr><td>12 Sept</td><td>Half-Yearly Exams Begin</td><td>All Blocks</td></tr>
+          <tr><td>21 Sept</td><td>U-15 Football Trials</td><td>Main Ground</td></tr>
+          <tr><td>05 Oct</td><td>Parent Orientation</td><td>Auditorium</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Downloads & Fees -->
+  <section id="resources" style="background:var(--muted)">
+    <div class="container">
+      <div class="section-title">
+        <h3>Downloads & Fees</h3>
+        <a href="#faqs">FAQs →</a>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Downloads</h4>
+          <ul>
+            <li><a href="#">Prospectus (PDF)</a></li>
+            <li><a href="#">Transport Routes (PDF)</a></li>
+            <li><a href="#">Uniform & Booklist (PDF)</a></li>
+            <li><a href="#">Annual Calendar (PDF)</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Fee Structure (Sample)</h4>
+          <table>
+            <tr><th>Grade</th><th>Tuition / Year</th><th>Transport (opt.)</th></tr>
+            <tr><td>I–V</td><td>₹ 48,000</td><td>₹ 12,000</td></tr>
+            <tr><td>VI–VIII</td><td>₹ 58,000</td><td>₹ 14,000</td></tr>
+            <tr><td>IX–XII</td><td>₹ 72,000</td><td>₹ 16,000</td></tr>
+          </table>
+          <p class="muted">Financial aid & scholarships available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section id="faqs">
+    <div class="container">
+      <div class="section-title">
+        <h3>Frequently Asked Questions</h3>
+      </div>
+      <details>
+        <summary>Which curriculum do you follow?</summary>
+        <p>CBSE, with integrated skill-based modules and co-scholastic programs.</p>
+      </details>
+      <details>
+        <summary>Is transportation available?</summary>
+        <p>Yes, air-conditioned buses with GPS tracking across major routes.</p>
+      </details>
+      <details>
+        <summary>Do you offer competitive exam prep?</summary>
+        <p>Yes, optional support for JEE/NEET/CA/CLAT in senior grades.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="background:var(--muted)">
+    <div class="container grid-2">
+      <div class="card">
+        <h3>Contact Us</h3>
+        <p><strong>Address:</strong> Crescent School, Ahmedabad, Gujarat</p>
+        <p><strong>Phone:</strong> +91-00000-00000</p>
+        <p><strong>Email:</strong> info@crescentschool.edu.in</p>
+        <div id="map" style="height:280px;border-radius:12px;background:#d1fae5;display:flex;align-items:center;justify-content:center;border:1px solid #e5e7eb">Map Placeholder (embed Google Map)</div>
+      </div>
+      <div class="card">
+        <h4>Enquiry Form</h4>
+        <form onsubmit="event.preventDefault();alert('Thanks for reaching out! We will get back shortly.')" aria-label="contact form">
+          <div class="grid-2">
+            <label>Full Name<br><input required type="text" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"></label>
+            <label>Phone<br><input required type="tel" pattern="[0-9\-+\s]{8,}" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"></label>
+          </div>
+          <label>Email<br><input type="email" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"></label>
+          <label>Message<br><textarea rows="4" style="width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px"></textarea></label>
+          <button class="cta" type="submit" style="margin-top:12px">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <img src="assets/logo.jpg" alt="" />
+          <div>
+            <h5 style="margin:0;color:#fff">Crescent School</h5>
+            <small>Ahmedabad, Gujarat</small>
+          </div>
+        </div>
+        <p>Building life-long learners with strong values and global perspectives.</p>
+        <div>
+          <span class="chip">CBSE</span>
+          <span class="chip">K–12</span>
+          <span class="chip">Co-ed</span>
+        </div>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#resources">Downloads</a></li>
+          <li><a href="#faqs">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Campus</h5>
+        <ul>
+          <li><a href="#life">Sports & Clubs</a></li>
+          <li><a href="#news">Events</a></li>
+          <li><a href="#tour">Campus Tour</a></li>
+          <li><a href="#careers">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p>info@crescentschool.edu.in<br>+91-00000-00000</p>
+        <p class="muted">Mon–Fri, 8:00–16:00</p>
+      </div>
+    </div>
+    <div class="sub">
+      <div class="container" style="padding:10px 16px">
+        <form onsubmit="event.preventDefault();alert('Subscribed!')" style="display:flex;gap:8px;flex-wrap:wrap" aria-label="newsletter">
+          <input type="email" placeholder="Subscribe to newsletter" required style="flex:1;min-width:220px;padding:10px;border:1px solid #1f3d2b;border-radius:12px;background:#031c0d;color:#e2e8f0">
+          <button class="btn" style="background:var(--gold-700);color:#000;border-radius:12px">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="credit">© <span id="year"></span> Crescent School. All rights reserved.
+<br>
+website made by Ayaan</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile menu
+    const btn = document.getElementById('hamburger');
+    const drawer = document.getElementById('mobileNav');
+    btn.addEventListener('click', () => {
+      const open = drawer.style.display === 'block';
+      drawer.style.display = open ? 'none' : 'block';
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+
+    // Tabs for Academics
+    const tabs = document.querySelectorAll('.tab');
+    const panels = {
+      pre: document.getElementById('tab-pre'),
+      primary: document.getElementById('tab-primary'),
+      secondary: document.getElementById('tab-secondary'),
+      senior: document.getElementById('tab-senior')
+    };
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
+        Object.values(panels).forEach(p => p.hidden = true);
+        t.classList.add('active');
+        t.setAttribute('aria-selected', 'true');
+        const id = t.dataset.tab;
+        panels[id].hidden = false;
+      });
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
